@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skribbl Clone</title>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/lobby.css" />
+    <link rel="stylesheet" href="./styles/game.css" />
+</head>
+<body>
+    <div id="status-badge" class="status-badge">
+        <span class="status-dot"></span>
+        <span id="status-text">Verbinde...</span>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <main id="home-view" class="card">
+        <div class="brand">
+            <h1>GRIZZL</h1>
+            <p>Zeichne, rate und spiele live ohne Freunden</p>
+        </div>
+
+        <div class="sub-box">
+            <label for="username-input">Username</label>
+            <input id="username-input" type="text" maxlength="24" placeholder="Name eingeben..." value="Max" />
+        </div>
+
+        <div class="actions">
+            <button id="btn-quickplay" class="btn-primary">Quickplay</button>
+
+            <div class="btn-row">
+                <button id="btn-find" class="btn-outline">Find Lobbies</button>
+                <button id="btn-create" class="btn-secondary">Create</button>
+            </div>
+        </div>
+    </main>
+
+    <section id="browser-view" class="card wide hidden">
+        <div class="sub-box browser-join">
+            <label for="lobby-id-input">Lobby per Code beitreten</label>
+            <div class="inline-form">
+                <input id="lobby-id-input" type="text" placeholder="Lobby-Code einfügen..." />
+                <button id="btn-join-id" class="btn-primary">Beitreten</button>
+            </div>
+        </div>
+
+        <div class="sub-box flush">
+            <div class="browser-bar">
+                <label id="browser-count-label">Öffentliche Lobbys (0)</label>
+                <div class="browser-controls">
+                    <span id="browser-page-label" class="page-pill">Seite 1/1</span>
+                    <button type="button" id="btn-refresh-lobbies" class="btn-outline btn-sm">Aktualisieren</button>
+                </div>
+            </div>
+            <ul id="browser-list" class="lobby-list"></ul>
+        </div>
+
+        <div class="browser-footer">
+            <button type="button" id="btn-menu" class="btn-outline">Menü</button>
+            <button type="button" id="btn-next-page" class="btn-secondary">Nächste Seite</button>
+        </div>
+    </section>
+
+    <section id="lobby-view" class="card game-stage hidden">
+        <div class="lobby-header">
+            <div class="lobby-meta">
+                <h2>Lobby</h2>
+                <span id="lobby-id-display">ID: -</span>
+            </div>
+            <div class="header-actions">
+                <button id="btn-visibility" class="btn-outline">Öffentlich</button>
+                <button id="btn-start-game" class="btn-primary">Runde starten</button>
+                <button id="btn-copy-id" class="btn-outline">ID kopieren</button>
+                <button id="btn-leave" class="btn-danger">Leave</button>
+            </div>
+        </div>
+
+        <div class="game-topbar">
+            <span id="round-display" class="round-pill">Wartet auf Start</span>
+            <div id="word-display" class="word-display">FREIES ZEICHNEN</div>
+            <span id="timer-display" class="timer-pill">--s</span>
+        </div>
+
+        <div class="stage-grid">
+            <div class="sub-box flush">
+                <div class="player-header">
+                    <label id="player-count-label">Spieler (0/10)</label>
+                    <label>Punkte</label>
+                </div>
+                <ul id="player-list" class="player-list"></ul>
+            </div>
+
+            <div>
+                <div class="canvas-wrapper">
+                    <canvas id="draw-canvas" width="800" height="600"></canvas>
+
+                    <div id="word-overlay" class="word-overlay hidden">
+                        <h3>Wähle ein Wort zum Zeichnen:</h3>
+                        <div id="word-choices" class="choice-row"></div>
+                    </div>
+
+                    <div id="gameover-overlay" class="gameover-overlay hidden">
+                        <div class="gameover-card">
+                            <h3 id="gameover-winner">Spiel beendet!</h3>
+                            <ul id="gameover-ranking" class="ranking-list"></ul>
+                            <button type="button" id="btn-gameover-close" class="btn-primary">Weiter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="canvas-toolbar" class="canvas-toolbar">
+                    <div id="color-swatches" class="swatch-group"></div>
+
+                    <div class="size-group">
+                        <button type="button" class="size-btn" data-size="3">S</button>
+                        <button type="button" class="size-btn active" data-size="7">M</button>
+                        <button type="button" class="size-btn" data-size="14">L</button>
+                        <button type="button" class="size-btn" data-size="24">XL</button>
+                        <button type="button" id="btn-undo-canvas" class="btn-secondary">Undo</button>
+                        <button type="button" id="btn-redo-canvas" class="btn-primary">Redo</button>
+                        <button type="button" id="btn-clear-canvas" class="btn-danger">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sub-box flush chat-box tall">
+                <label>Lobby-Chat</label>
+                <div id="chat-messages" class="chat-messages"></div>
+                <form id="chat-form" class="inline-form">
+                    <input id="chat-input" type="text" maxlength="200" placeholder="Wort raten oder schreiben..." />
+                    <button type="submit" class="btn-primary">Senden</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+.card.game-stage
+{
+    max-width: 1180px;
+}
+
+.game-topbar
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    background: var(--box-secondary);
+    border: var(--border-sketch);
+    border-radius: var(--radius-sketch-a);
+}
+
+.round-pill,
+.timer-pill
+{
+    font-family: var(--font-sketch);
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 4px 12px;
+    background: var(--box-primary);
+    border: 2px solid var(--ink-color);
+    border-radius: var(--radius-sketch-b);
+}
+
+.timer-pill
+{
+    background: #fef08a;
+}
+
+.word-display
+{
+    font-family: var(--font-sketch);
+    font-size: 1.45rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.stage-grid
+{
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr) 270px;
+    gap: 16px;
+    align-items: stretch;
+}
+
+.stage-grid > .sub-box:first-child
+{
+    align-self: start;
+}
+
+.canvas-wrapper
+{
+    position: relative;
+    background: #ffffff;
+    border: 3px solid var(--ink-color);
+    border-radius: var(--radius-sketch-a);
+    box-shadow: var(--shadow-comic);
+    overflow: hidden;
+}
+
+#draw-canvas
+{
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+}
+
+#draw-canvas.locked
+{
+    cursor: default;
+}
+
+/* Wortauswahl-Overlay */
+.word-overlay
+{
+    position: absolute;
+    inset: 0;
+    background: rgba(250, 248, 245, 0.92);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+    z-index: 10;
+}
+
+.word-overlay h3
+{
+    font-family: var(--font-sketch);
+    font-size: 1.4rem;
+    font-weight: 900;
+}
+
+.choice-row
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* Zeichenwerkzeuge */
+.canvas-toolbar
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--box-secondary);
+    border: var(--border-sketch);
+    border-radius: var(--radius-sketch-b);
+}
+
+.canvas-toolbar.disabled
+{
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.swatch-group,
+.size-group
+{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.swatch-btn
+{
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 2px solid var(--ink-color);
+    border-radius: 50%;
+    box-shadow: 1px 1px 0px var(--ink-color);
+}
+
+.swatch-btn.active
+{
+    transform: scale(1.18);
+    outline: 2.5px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.size-btn
+{
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    background: var(--box-primary);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-comic-sm);
+}
+
+.size-btn.active
+{
+    background: #fde047;
+}
+
+.chat-box.tall
+{
+    height: 0;
+    min-height: 100%;
+}
+
+@media (max-width: 960px)
+{
+    .stage-grid
+    {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-box.tall
+    {
+        height: 280px;
+        min-height: 280px;
+    }
+}

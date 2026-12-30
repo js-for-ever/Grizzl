@@ -1,0 +1,41 @@
+:root {
+    /* Paper & Ink Palette */
+    --bg-canvas: #faf8f5;
+    --bg-dot: #dcd7ce;
+    --box-primary: #ffffff;
+    --box-secondary: #f3f0ea;
+    --box-hover: #eae5dc;
+    --ink-color: #18181b;
+    --box-border: var(--ink-color);
+
+    /* Marker Brand Colors */
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-secondary: #f43f5e;
+    --color-secondary-hover: #e11d48;
+
+    /* Text Colors */
+    --text-primary: #18181b;
+    --text-secondary: #52525b;
+    --text-muted: #71717a;
+    --text-on-color: #ffffff;
+
+    /* Marker Status Colors */
+    --status-success: #16a34a;
+    --status-success-bg: #dcfce7;
+    --status-error: #dc2626;
+    --status-error-bg: #fee2e2;
+    --status-warning: #d97706;
+    --status-warning-bg: #fef3c7;
+
+    /* Hand-Drawn Geometry & Shadows */
+    --border-sketch: 2.5px solid var(--ink-color);
+    --radius-sketch-a: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    --radius-sketch-b: 225px 18px 255px 14px / 18px 245px 14px 225px;
+    --shadow-comic: 4px 4px 0px var(--ink-color);
+    --shadow-comic-sm: 2px 2px 0px var(--ink-color);
+
+    /* Fonts */
+    --font-sketch: "Comic Neue", "Chalkboard SE", "Comic Sans MS", system-ui, sans-serif;
+    --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
